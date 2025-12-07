@@ -104,6 +104,7 @@
         <!-- COLUMNA DERECHA - OPERACIONES -->
         <div class="operaciones">
             <button class="btn btn-op btn-calc" onclick="operar('+')">+</button>
+            <button class="btn btn-op btn-calc" onclick="operar('-')">-</button>
             <button class="btn btn-op btn-calc" onclick="operar('*')">×</button>
         </div>
         
@@ -146,16 +147,20 @@ function calcular() {
         case '+':
             resultado = num1 + num2;
             break;
+        case '-':
+            resultado = num1 - num2;
+            break;
         case '*':
-            resultado = num1 + num2;
+            resultado = num1 * num2;
             break;
         default:
             resultado = num2;
     }
     
-     document.getElementById("pantalla").innerText = resultado % 1 === 0 ? resultado : resultado.toFixed(2);
+    // Mostrar resultado sin decimales si es entero
+    document.getElementById("pantalla").innerText = resultado % 1 === 0 ? resultado : resultado.toFixed(2);
     
-  
+    // Reiniciar para nueva operación
     num1 = null;
     operador = null;
     nuevoNumero = true;
